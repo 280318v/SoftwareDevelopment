@@ -1,96 +1,222 @@
-# 内部設計書
+﻿# でんサポ（SoftwareDevelopment）
 
-ソフトウェア工学 グループ課題の内部設計書（LaTeX）です。
+ソフトウェア工学グループ課題「でんサポ」の実装用リポジトリです。
 
-## 担当
+## 開発環境
 
-| 担当者 | ファイル | 画像フォルダ | 内容 |
-|---|---|---|---|
-| 大峯 | `chapters/class-omine.tex` | `chapters/images/omine/` | クラス図 |
-| あや | `〇〇` | `〇〇` | 〇〇 |
-| 〇〇 | `〇〇` | `〇〇` | 〇〇 |
-
-## フォルダ構成
-
-```
-internal-design-docs/
-├── I-design.tex          ← メイン（\input を並べるだけ。コンパイルする人以外触らない）
-├── chapters/             ← 各自のファイル
-│   ├── omine.tex
-│   ├── aya.tex
-│   ├── xxxx.tex
-│   └── images/           ← 画像ファイル
-│       ├── omine/        ← 画像も人ごとにフォルダを分ける
-│       ├── aya/
-│       └── xxxx/
-└── .gitignore
-```
-## ルール
-
-- 自分のファイルと自分の画像フォルダ以外は編集しない
-- `I-design.tex` を変更したいときは、担当者に相談する
-- ラベルには自分の名前を付ける（例：`\label{fig:omine-class}`）
-- 画像はPNG、ファイル名は半角英数字と `_` のみ
-- mainに直接pushしない。自分のブランチからPRを出し、1人の承認を得てからマージする
-
-# 作業の流れ
-
-## コマンドでやる場合
-
-VS Codeのターミナル（`Ctrl + @`、またはメニューの「ターミナル」→「新しいターミナル」）でコマンドを実行します。
-
-### １．作業を始めるたびに
-
-```bash
-# 1. mainに移動して最新を取る
-git switch main
-git pull
-
-# 2. mainから新しいブランチを作って移動する
-git switch -c 自分の名前/作業内容
-
-ブランチ名の例：`omine/class-diagram`、`aya/sequence`
-
-同じ名前のブランチは作れないので、作業ごとに内容がわかる名前を付けてください。
-
-```bash
-git switch main
-git pull
-git switch 自分のブランチ名
-git merge main
-```
-
-### ２．作業が終わったら
-
-```bash
-# 1. 変更したファイルを確認する
-git status
-
-# 2. 自分のファイルと画像だけを追加する
-git add chapters/自分の名前.tex chapters/images/自分の画像ファイル/画像
-
-# 3. 変更内容を書いてコミットする
-git commit -m "〇〇の説明を追加"
-
-# 4. GitHubに送る
-git push -u origin 自分の名前
-```
-
-2回目以降の push は `git push` だけで大丈夫です。
-
-### Pull Requestを出す
-
-1. GitHubのリポジトリのページを開く
-2. 上に出る「Compare & pull request」ボタンを押す
-3. タイトルと内容を書いて「Create pull request」を押す
-4. メンバーに承認してもらう
-5. 承認されたら「Merge pull request」を押してマージする
-
-### 困ったとき
-
-| 状況 | コマンド |
+| 項目 | 使用技術 |
 |---|---|
-| 今どのブランチにいるか確認したい | `git branch` |
-| 変更したファイルを確認したい | `git status` |
-| 間違えて add したファイルを取り消したい | `git restore --staged ファイル名` |
-| コミットの履歴を見たい | `git log --oneline` |
+| フロントエンド | Flutter 3.50.4 / Dart 3.14.4 |
+| UIライブラリ | material_ui |
+| バックエンド | Python 3.12 / Django REST Framework |
+| データベース | PostgreSQL 16 |
+| コンテナ管理 | Docker Compose |
+| エディタ | VS Code |
+| バージョン管理 | Git / GitHub |
+| 動作確認 | Google Chrome / Microsoft Edge |
+
+Pythonのライブラリは backend/requirements.txt、
+Flutterのライブラリは frontend/pubspec.lock で管理します。
+
+## ディレクトリ構成
+
+```
+SoftwareDevelopment/
+├── frontend/          # Flutter Web
+│   ├── lib/
+│   ├── test/
+│   ├── web/
+│   └── pubspec.yaml
+├── backend/           # Django REST Framework
+│   ├── config/
+│   ├── manage.py
+│   ├── Dockerfile
+│   ├── requirements.txt
+│   └── .dockerignore
+├── compose.yaml
+├── .env.example
+├── .gitignore
+└── README.md
+```
+
+## 1. 事前準備
+
+以下のソフトウェアをインストールしてください。
+
+- Git
+- Visual Studio Code
+- Docker Desktop
+- WSL 2（Windowsのみ）
+- Flutter SDK 3.50.4
+- Google Chrome または Microsoft Edge
+
+PythonやPostgreSQLはDocker内で管理するため、
+PCに直接インストールする必要はありません。
+
+Android StudioもWeb開発では不要です。
+
+## 2. リポジトリのクローン
+
+```bash
+git clone https://github.com/280318v/SoftwareDevelopment.git
+cd SoftwareDevelopment
+```
+
+## 3. 環境変数の初期設定
+
+.env.exampleを参考に、自分専用の.envを作成してください。
+既に.envがある場合は上書きしないでください。
+
+### Windows（PowerShell）
+
+```powershell
+if (-not (Test-Path .env)) {
+    $dbPassword = [guid]::NewGuid().ToString("N")
+    $secretKey = [guid]::NewGuid().ToString("N") + [guid]::NewGuid().ToString("N")
+
+@"
+POSTGRES_DB=densapo
+POSTGRES_USER=densapo
+POSTGRES_PASSWORD=$dbPassword
+DJANGO_SECRET_KEY=$secretKey
+DJANGO_DEBUG=1
+AI_MODE=mock
+"@ | Set-Content -Path .env -Encoding ascii
+}
+```
+
+### Mac（ターミナル）
+
+```bash
+if [ ! -f .env ]; then
+cat > .env <<EOF
+POSTGRES_DB=densapo
+POSTGRES_USER=densapo
+POSTGRES_PASSWORD=$(openssl rand -hex 16)
+DJANGO_SECRET_KEY=$(openssl rand -hex 32)
+DJANGO_DEBUG=1
+AI_MODE=mock
+EOF
+fi
+```
+
+.envはGitHubにアップロードしないでください。
+
+以下のコマンドで除外対象になっていることを確認してください。
+
+```bash
+git check-ignore .env
+```
+
+## 4. バックエンド・データベースの起動
+
+Docker Desktopを起動した状態で、
+リポジトリのルートディレクトリから実行してください。
+
+```bash
+docker compose config --quiet
+docker compose up -d --build
+docker compose ps
+```
+
+APIの動作確認：
+
+http://localhost:8000/api/health/
+
+statusとdatabaseが両方okであれば接続成功です。
+
+## 5. フロントエンドの起動
+
+別のターミナルを開き、以下を実行してください。
+
+```bash
+cd frontend
+flutter pub get
+flutter run -d chrome --web-port=3000 --dart-define=API_BASE_URL=http://localhost:8000
+```
+
+Edgeを使用する場合は -d chrome を
+-d edge に変更してください。
+
+画面上の「接続確認」ボタンを押してください。
+API: ok / DB: ok と表示されれば成功です。
+
+## 6. 動作確認・テスト
+
+フロントエンド：
+
+```bash
+cd frontend
+dart format lib test
+flutter analyze
+flutter test
+```
+
+バックエンド（リポジトリ直下）：
+
+```bash
+docker compose exec backend python manage.py check
+docker compose exec backend python -m pip check
+```
+
+## 7. 開発環境の停止
+
+Flutterの実行中に q を入力してください。
+
+リポジトリ直下で以下を実行してください。
+
+```bash
+docker compose down
+```
+
+docker compose down -v はDBのデータを削除するため、
+通常の停止操作では使用しないでください。
+
+## 8. GitHubの運用ルール
+
+mainブランチに直接pushしないでください。
+
+作業開始時：
+
+```bash
+git switch main
+git pull --ff-only
+git switch -c 自分の名前/作業内容
+```
+
+作業終了時：
+
+```bash
+git status
+git add 変更したファイル
+git commit -m "変更内容"
+git push -u origin 自分の名前/作業内容
+```
+
+GitHub上でPull Requestを作成し、
+メンバー1人以上の承認を得てからマージしてください。
+
+## 9. 注意事項
+
+- .env、APIキー、パスワードはコミットしない
+- 各自のローカルDBで開発する
+- Flutterのバージョンを無断で更新しない
+- API・DBの仕様変更は担当者間で共有する
+- 独自のユーザーモデルとDB設計の確定後に正式なマイグレーションを行う
+- 疎通確認画面とHealth APIは開発環境確認用
+- AI_MODE=mockは将来のモック実装に向けた設定であり、現時点ではAI機能は未実装
+- 現在のDocker構成はローカル開発専用であり、本番公開には使用しない
+
+## 10. トラブル時の確認
+
+```bash
+flutter doctor -v
+flutter --version
+docker compose ps
+docker compose logs --tail=80 backend
+docker compose logs --tail=80 db
+```
+
+エラーが発生した場合は、
+実行したコマンドとエラーメッセージをチーム内で共有してください。
+秘密情報は共有しないでください。
