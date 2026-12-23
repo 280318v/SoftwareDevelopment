@@ -1,4 +1,4 @@
-﻿# でんサポ（SoftwareDevelopment）
+# でんサポ（SoftwareDevelopment）
 
 ソフトウェア工学グループ課題「でんサポ」の実装用リポジトリです。
 
@@ -116,6 +116,7 @@ Docker Desktopを起動した状態で、
 ```bash
 docker compose config --quiet
 docker compose up -d --build
+docker compose exec backend python manage.py migrate
 docker compose ps
 ```
 
