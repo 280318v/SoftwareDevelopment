@@ -1,7 +1,17 @@
 import 'package:material_ui/material_ui.dart';
-
 import '../../design/app_colors.dart';
 import '../../design/app_textStyles.dart';
+
+//実装時main削除
+void main() {
+  runApp(
+    const MaterialApp(
+      title: 'でんサポ',
+      debugShowCheckedModeBanner: false,
+      home: BeginPage(),
+    ),
+  );
+}
 
 class BeginPage extends StatelessWidget {
   const BeginPage({
