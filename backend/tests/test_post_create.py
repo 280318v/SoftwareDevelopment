@@ -143,10 +143,6 @@ class PostCreateTests(TestCase):
                 self.assert_error(
                     self.send("/api/posts/ai-draft", body), 502, "AI_GENERATION_FAILED"
                 )
-        with override_settings(AI_MODE="gemini"):
-            self.assert_error(
-                self.send("/api/posts/ai-draft", body), 502, "AI_GENERATION_FAILED"
-            )
 
     def test_seed_categories_twice(self):
         with open("/dev/null", "w") as output:

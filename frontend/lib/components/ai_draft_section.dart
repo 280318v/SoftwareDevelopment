@@ -49,7 +49,8 @@ class AiDraftSection extends StatelessWidget {
           const Text('AIに手伝ってもらう', style: AppTextStyles.headingSmall),
           const SizedBox(height: 4),
           const Text(
-            '伝えたいことをメモに書くと、AIが文章にします。',
+            '伝えたいことをメモに書くと、AIが文章にします。'
+            '名前や電話番号などの個人情報は書かないでください。',
             style: AppTextStyles.bodySmall,
           ),
           const SizedBox(height: 16),

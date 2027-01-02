@@ -100,6 +100,7 @@ AUTH_USER_MODEL = "densapo_db.User"
 
 # 投稿文を作るAIの種類（mock または gemini）
 AI_MODE = os.environ.get("AI_MODE", "mock")
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 
 # ログインができるまでの仮ユーザー。開発環境だけで使う
 USE_TEMPORARY_USER = DEBUG
