@@ -13,5 +13,21 @@ class PostDraft {
     required this.categoryId,
     required this.steps,
   });
+
+  // 投稿登録APIに送る形へ変換する
+  Map<String, dynamic> toJson() {
+    return {
+      'category_id': categoryId,
+      'title': title,
+      'description': description,
+      'steps': [
+        for (final (index, step) in steps.indexed)
+          {'step_number': index + 1, 'instruction': step},
+      ],
+      // TODO: 画像とタグは未対応のため、空で送る
+      'media': <Object>[],
+      'tag_ids': <int>[],
+    };
+  }
 }
 // End（大峯 小春）
