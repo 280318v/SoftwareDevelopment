@@ -1,7 +1,17 @@
-
 import 'package:material_ui/material_ui.dart';
-
 import '../../design/app_colors.dart';
+import '../../design/app_textStyles.dart';
+
+//実装時main削除
+void main() {
+  runApp(
+    const MaterialApp(
+      title: 'でんサポ',
+      debugShowCheckedModeBanner: false,
+      home: BeginPage(),
+    ),
+  );
+}
 
 class BeginPage extends StatelessWidget {
   const BeginPage({
@@ -51,12 +61,10 @@ class BeginPage extends StatelessWidget {
                     child: Container(
                       width: 104,
                       height: 104,
-
                       decoration: const BoxDecoration(
                         color: AppColors.primarySurface,
                         shape: BoxShape.circle,
                       ),
-
                       child: const Icon(
                         Icons.smartphone,
                         size: 56,
@@ -73,17 +81,11 @@ class BeginPage extends StatelessWidget {
 
                   const Text(
                     'でんサポ',
-
                     textAlign: TextAlign.center,
-
-                    style: TextStyle(
-                      fontSize: 32,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.primary,
-                    ),
+                    style: AppTextStyles.headingLarge,
                   ),
 
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 24),
 
                   // ==========================================
                   // キャッチコピー
@@ -91,15 +93,8 @@ class BeginPage extends StatelessWidget {
 
                   const Text(
                     'スマホの「困った！」を\nみんなで解決。',
-
                     textAlign: TextAlign.center,
-
-                    style: TextStyle(
-                      fontSize: 25,
-                      height: 1.6,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.textPrimary,
-                    ),
+                    style: AppTextStyles.headingMedium,
                   ),
 
                   const SizedBox(height: 16),
@@ -110,14 +105,8 @@ class BeginPage extends StatelessWidget {
 
                   const Text(
                     'スマートフォンの使い方を\nひとつずつ学んでみましょう。',
-
                     textAlign: TextAlign.center,
-
-                    style: TextStyle(
-                      fontSize: 17,
-                      height: 1.7,
-                      color: AppColors.textSecondary,
-                    ),
+                    style: AppTextStyles.body,
                   ),
 
                   const SizedBox(height: 40),
@@ -128,7 +117,6 @@ class BeginPage extends StatelessWidget {
 
                   SizedBox(
                     height: 64,
-
                     child: ElevatedButton(
                       onPressed: onLogin ?? () {
                         _showMessage(context, 'ログイン画面');
@@ -137,21 +125,16 @@ class BeginPage extends StatelessWidget {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.primary,
                         foregroundColor: AppColors.textOnDark,
-
-                        elevation: 0,
+                        elevation: 2,
 
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(16),
                         ),
                       ),
 
                       child: const Text(
                         'ログイン',
-
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: AppTextStyles.buttonLarge,
                       ),
                     ),
                   ),
@@ -164,7 +147,6 @@ class BeginPage extends StatelessWidget {
 
                   SizedBox(
                     height: 64,
-
                     child: OutlinedButton(
                       onPressed: onRegister ?? () {
                         _showMessage(context, '新規登録画面');
@@ -180,17 +162,13 @@ class BeginPage extends StatelessWidget {
                         ),
 
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(16),
                         ),
                       ),
 
                       child: const Text(
                         '新規登録',
-
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: AppTextStyles.buttonOnLight,
                       ),
                     ),
                   ),
@@ -203,7 +181,6 @@ class BeginPage extends StatelessWidget {
 
                   SizedBox(
                     height: 64,
-
                     child: OutlinedButton(
                       onPressed: onGuest ?? () {
                         _showMessage(context, 'ゲスト画面');
@@ -219,17 +196,13 @@ class BeginPage extends StatelessWidget {
                         ),
 
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(16),
                         ),
                       ),
 
                       child: const Text(
                         'ログインせずに使う',
-
-                        style: TextStyle(
-                          fontSize: 19,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: AppTextStyles.buttonOnLight,
                       ),
                     ),
                   ),
@@ -248,7 +221,10 @@ class BeginPage extends StatelessWidget {
   void _showMessage(BuildContext context, String message) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('$messageはまだ設定されていません。'),
+        content: Text(
+          '$messageはまだ設定されていません。',
+          style: AppTextStyles.body,
+        ),
         backgroundColor: AppColors.primary,
       ),
     );
