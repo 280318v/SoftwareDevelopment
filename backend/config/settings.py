@@ -97,3 +97,9 @@ MEDIA_ROOT = BASE_DIR / "media"
 # Densapo database
 INSTALLED_APPS += ["densapo_db.apps.DensapoDbConfig"]
 AUTH_USER_MODEL = "densapo_db.User"
+
+# 投稿文を作るAIの種類（mock または gemini）
+AI_MODE = os.environ.get("AI_MODE", "mock")
+
+# ログインができるまでの仮ユーザー。開発環境だけで使う
+USE_TEMPORARY_USER = DEBUG
