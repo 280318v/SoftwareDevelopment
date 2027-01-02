@@ -126,6 +126,16 @@ http://localhost:8000/api/health/
 
 statusとdatabaseが両方okであれば接続成功です。
 
+### 見本の投稿を入れる（開発用）
+
+```bash
+docker compose exec backend python manage.py seed_posts
+```
+
+投稿10件と、必要な仮ユーザー・カテゴリが自分のDBに入ります。
+何度実行しても同じ投稿は増えず、元のデータも消えません。
+10件のうち1件は削除済み（status が deleted）で、検索や一覧に出ないことの確認に使います。
+
 ## 5. フロントエンドの起動
 
 別のターミナルを開き、以下を実行してください。
